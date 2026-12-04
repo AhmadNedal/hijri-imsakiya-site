@@ -14,9 +14,9 @@
     "@fontsource/amiri": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
     "@fontsource/ibm-plex-sans-arabic": "5.3.0",
-    "@hijricalendar/core": "file:../Hijri/artifacts/npm/hijricalendar-core-1.1.0.tgz",
-    "@hijricalendar/datepicker": "file:../Hijri/artifacts/npm/hijricalendar-datepicker-1.0.0.tgz",
-    "imsakiya": "file:../imsakiya",
+    "@hijricalendar/core": "file:vendor/hijricalendar-core-1.1.0.tgz",
+    "@hijricalendar/datepicker": "file:vendor/hijricalendar-datepicker-1.0.0.tgz",
+    "imsakiya": "file:vendor/imsakiya-1.1.0.tgz",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

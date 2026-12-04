@@ -21,23 +21,29 @@ npm run preview    # معاينة نسخة البناء
 
 مجلد `dist/` بعد البناء موقع ثابت بالكامل (التنقل بـ `#/`)، فيمكن رفعه كما هو إلى GitHub Pages أو Netlify أو Vercel أو أي استضافة ملفات، وفي أي مسار فرعي.
 
-## الاعتماد على المكتبتين
+## الاعتماد على الحزم
 
-حاليًا يقرأ الموقع الحزم من المجلدات المجاورة على جهازك، لأنها لم تُنشر بعد:
+المشروع يحمل نسخًا من الحزم الثلاث داخل مجلد `vendor/`، فيُبنى في أي مكان (مثل Cloudflare) بدون الحاجة لمجلدي `Hijri` و`imsakiya`:
 
 ```json
-"@hijricalendar/core": "file:../Hijri/artifacts/npm/hijricalendar-core-1.1.0.tgz",
-"@hijricalendar/datepicker": "file:../Hijri/artifacts/npm/hijricalendar-datepicker-1.0.0.tgz",
-"imsakiya": "file:../imsakiya"
+"@hijricalendar/core": "file:vendor/hijricalendar-core-1.1.0.tgz",
+"@hijricalendar/datepicker": "file:vendor/hijricalendar-datepicker-1.0.0.tgz",
+"imsakiya": "file:vendor/imsakiya-1.1.0.tgz"
 ```
 
-لذلك يجب أن تبقى المجلدات `Hijri` و`imsakiya` و`ProjectsForProjects` بجانب بعضها على سطح المكتب. وإذا أعدت بناء حزمة Hijri فشغّل `npm install` مرة أخرى هنا.
-
-بعد نشرها على npm، استبدل المصادر المحلية بالمنشورة:
+بعد نشر هذه الإصدارات على npm، استبدلها بالمنشورة واحذف مجلد `vendor/`:
 
 ```bash
 npm install @hijricalendar/core@^1.1.0 @hijricalendar/datepicker@^1.0.0 imsakiya@^1.1.0
 ```
+
+## النشر على Cloudflare
+
+ملف `wrangler.jsonc` يرفع مجلد `dist/` كموقع ثابت. في إعدادات المشروع على Cloudflare:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
 
 ## البنية
 
@@ -68,7 +74,7 @@ npm run dev
 npm run build      # type-check, then build a static site into dist/
 ```
 
-The packages are currently installed from the sibling `Hijri` and `imsakiya` folders because they are not on npm yet. Once they are, run `npm install @hijricalendar/core@^1.1.0 @hijricalendar/datepicker@^1.0.0 imsakiya@^1.1.0`.
+The packages are installed from copies in `vendor/` because these versions are not on npm yet, so the site builds anywhere (Cloudflare included). Once they are published, run `npm install @hijricalendar/core@^1.1.0 @hijricalendar/datepicker@^1.0.0 imsakiya@^1.1.0` and delete `vendor/`. `wrangler.jsonc` deploys `dist/` to Cloudflare Workers (build: `npm run build`, deploy: `npx wrangler deploy`).
 
 Built with Vite, React 19 and TypeScript. Fonts are bundled with Fontsource (Reem Kufi, IBM Plex Sans Arabic, IBM Plex Mono), so the site makes no requests to external font services.
 
