@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 
 export type Lang = "ar" | "en";
 
@@ -229,6 +229,35 @@ const ar = {
       { k: "Esc", v: "يغلق التقويم ويرجع إلى الخانة" },
     ],
     packagesTitle: "الحزمة",
+  },
+  seo: {
+    siteName: "التقويم الهجري والإمساكية",
+    home: {
+      title: "التقويم الهجري وإمساكية رمضان: أدوات مفتوحة المصدر للمطورين",
+      description: "مكتبة تحويل التاريخ بين الهجري والميلادي بتقويم أم القرى لـ ‎.NET‎ وجافاسكربت، ومنتقي تاريخ هجري للنماذج، وإمساكية رمضان لأي موقع بسطر واحد. شرح كامل وتجارب حيّة.",
+    },
+    hijri: {
+      title: "مكتبة التقويم الهجري: تحويل هجري ميلادي لـ ‎.NET‎ وجافاسكربت",
+      description: "حوّل التاريخ بين الهجري والميلادي بتقويم أم القرى والتقويم الجدولي في ‎.NET‎ وnpm بنتائج متطابقة، مع تنسيق عربي واعتماد الإعلانات الرسمية وعرض الشهر.",
+    },
+    datepicker: {
+      title: "منتقي تاريخ هجري لـ HTML وReact بتقويم أم القرى",
+      description: "خانة تاريخ هجري جاهزة لأي نموذج: تقويم أم القرى بالعربية، ترسل التاريخ بالميلادي أو بالهجري، وتدعم لوحة المفاتيح وقارئ الشاشة. Web Component ومكوّن React.",
+    },
+    imsakiya: {
+      title: "إمساكية رمضان لموقعك بسطر واحد: مواقيت الإمساك والإفطار",
+      description: "أضف إمساكية رمضان إلى أي موقع أو ووردبريس بسطر واحد: مواقيت الإمساك والإفطار والصلاة لـ41 مدينة، عدّ تنازلي، خمسة تصاميم، وطريقة الحساب الرسمية لكل دولة.",
+    },
+    notfound: {
+      title: "الصفحة غير موجودة",
+      description: "لم نجد هذه الصفحة.",
+    },
+    home_crumb: "الرئيسية",
+  },
+  notFound: {
+    title: "هذه الصفحة غير موجودة",
+    text: "ربما تغيّر الرابط أو كُتب بشكل مختلف. يمكنك البدء من الصفحة الرئيسية.",
+    back: "الذهاب إلى الصفحة الرئيسية",
   },
   footer: {
     name: "التقويم الهجري والإمساكية",
@@ -467,6 +496,35 @@ const en: Copy = {
     ],
     packagesTitle: "Package",
   },
+  seo: {
+    siteName: "Hijri Calendar and Imsakiya",
+    home: {
+      title: "Hijri Calendar and Ramadan Imsakiya: open-source tools for developers",
+      description: "A Hijri and Gregorian conversion library (Umm al-Qura) for .NET and JavaScript, a Hijri date picker for forms, and a Ramadan timetable for any website. Full guides and live demos.",
+    },
+    hijri: {
+      title: "HijriCalendar: Hijri to Gregorian conversion for .NET and JavaScript",
+      description: "Convert between Hijri and Gregorian dates with the Umm al-Qura and tabular Islamic calendars, in .NET and npm with identical results, Arabic formatting, official announcements and month views.",
+    },
+    datepicker: {
+      title: "Hijri date picker for HTML and React (Umm al-Qura)",
+      description: "A ready-made Hijri date field for any form: the Umm al-Qura calendar in Arabic or English, sends the Gregorian or Hijri date, with keyboard and screen-reader support. Web Component and React.",
+    },
+    imsakiya: {
+      title: "Ramadan Imsakiya widget: Imsak and Iftar times on any website",
+      description: "Add a Ramadan timetable to any website or WordPress with one line: Imsak, Iftar and prayer times for 41 cities, a live countdown, five designs and each country's official method.",
+    },
+    notfound: {
+      title: "Page not found",
+      description: "This page could not be found.",
+    },
+    home_crumb: "Home",
+  },
+  notFound: {
+    title: "This page doesn't exist",
+    text: "The link may have changed or been typed differently. You can start again from the home page.",
+    back: "Go to the home page",
+  },
   footer: {
     name: "Hijri Calendar and Imsakiya",
     line: "Open-source projects under the MIT license.",
@@ -478,44 +536,16 @@ interface LangContextValue {
   lang: Lang;
   t: Copy;
   dir: "rtl" | "ltr";
-  setLang: (lang: Lang) => void;
 }
 
 const LangContext = createContext<LangContextValue | null>(null);
 
-function initialLang(): Lang {
-  try {
-    const saved = localStorage.getItem("pfp-lang");
-    if (saved === "ar" || saved === "en") return saved;
-  } catch {
-  }
-  return "ar";
+export function copyFor(lang: Lang): Copy {
+  return lang === "ar" ? ar : en;
 }
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(initialLang);
-  const value = useMemo<LangContextValue>(
-    () => ({
-      lang,
-      t: lang === "ar" ? ar : en,
-      dir: lang === "ar" ? "rtl" : "ltr",
-      setLang: (next) => {
-        setLangState(next);
-        try {
-          localStorage.setItem("pfp-lang", next);
-        } catch {
-        }
-      },
-    }),
-    [lang],
-  );
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = value.dir;
-    document.title = value.t.meta.title;
-  }, [lang, value]);
-
+export function LangProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+  const value = useMemo<LangContextValue>(() => ({ lang, t: copyFor(lang), dir: lang === "ar" ? "rtl" : "ltr" }), [lang]);
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 

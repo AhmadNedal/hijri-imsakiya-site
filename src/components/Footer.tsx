@@ -3,7 +3,7 @@ import { href } from "../router";
 import { Mark } from "./Header";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <footer className="footer">
       <div className="footer__inner">
@@ -15,9 +15,9 @@ export function Footer() {
           </div>
         </div>
         <ul className="footer__links">
-          <li><a href={href("hijri")}>{t.nav.hijri}</a></li>
-          <li><a href={href("datepicker")}>{t.nav.datepicker}</a></li>
-          <li><a href={href("imsakiya")}>{t.nav.imsakiya}</a></li>
+          <li><a href={href("hijri", lang)}>{t.nav.hijri}</a></li>
+          <li><a href={href("datepicker", lang)}>{t.nav.datepicker}</a></li>
+          <li><a href={href("imsakiya", lang)}>{t.nav.imsakiya}</a></li>
           <li><a href="https://ahmadnedal.me" rel="noopener">ahmadnedal.me</a></li>
         </ul>
       </div>

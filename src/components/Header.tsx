@@ -15,7 +15,8 @@ export function Mark({ size = 28 }: { size?: number }) {
 }
 
 export function Header({ route }: { route: Route }) {
-  const { t, lang, setLang } = useI18n();
+  const { t, lang } = useI18n();
+  const other = lang === "ar" ? "en" : "ar";
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [route]);
 
@@ -31,7 +32,7 @@ export function Header({ route }: { route: Route }) {
         {t.nav.skip}
       </a>
       <div className="header__inner">
-        <a className="brand" href={href("home")} aria-current={route === "home" ? "page" : undefined}>
+        <a className="brand" href={href("home", lang)} aria-current={route === "home" ? "page" : undefined}>
           <Mark />
           <span className="brand__name">{t.footer.name}</span>
         </a>
@@ -50,19 +51,13 @@ export function Header({ route }: { route: Route }) {
         </button>
         <nav id="main-nav" className={`nav${open ? " is-open" : ""}`} aria-label={t.nav.menu}>
           {links.map((link) => (
-            <a key={link.route} href={href(link.route)} className="nav__link" aria-current={route === link.route ? "page" : undefined}>
+            <a key={link.route} href={href(link.route, lang)} className="nav__link" aria-current={route === link.route ? "page" : undefined}>
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            className="nav__lang"
-            lang={lang === "ar" ? "en" : "ar"}
-            aria-label={t.nav.switchLangLabel}
-            onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-          >
+          <a className="nav__lang" href={href(route, other)} hrefLang={other} lang={other} aria-label={t.nav.switchLangLabel}>
             {t.nav.switchLang}
-          </button>
+          </a>
         </nav>
       </div>
     </header>

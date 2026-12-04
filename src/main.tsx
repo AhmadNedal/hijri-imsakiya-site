@@ -8,12 +8,23 @@ import "./styles/global.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { LangProvider } from "./i18n";
+import { legacyHashPath, parsePath } from "./router";
+import { headFor } from "./seo";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <LangProvider>
-      <App />
-    </LangProvider>
-  </StrictMode>,
-);
+const legacy = legacyHashPath(window.location.hash);
+if (legacy !== null) {
+  window.location.replace(legacy);
+} else {
+  const { route, lang } = parsePath(window.location.pathname);
+  if (import.meta.env.DEV) {
+    const head = headFor(route, lang);
+    document.documentElement.lang = head.lang;
+    document.documentElement.dir = head.dir;
+    document.title = head.title;
+  }
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <App route={route} lang={lang} />
+    </StrictMode>,
+  );
+}

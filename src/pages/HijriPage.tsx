@@ -131,7 +131,7 @@ export function HijriPage() {
           <h2 id="h-picker" className="section-title">{t.hijri.pickerTitle}</h2>
           <p className="section-lead">{t.hijri.pickerLead}</p>
         </div>
-        <a className="btn btn--brass" href={href("datepicker")}>{t.hijri.pickerLink}</a>
+        <a className="btn btn--brass" href={href("datepicker", lang)}>{t.hijri.pickerLink}</a>
       </section>
 
       <section className="band band--packages" aria-labelledby="h-packages">

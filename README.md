@@ -19,7 +19,16 @@ npm run build      # فحص الأنواع ثم البناء إلى dist/
 npm run preview    # معاينة نسخة البناء
 ```
 
-مجلد `dist/` بعد البناء موقع ثابت بالكامل (التنقل بـ `#/`)، فيمكن رفعه كما هو إلى GitHub Pages أو Netlify أو Vercel أو أي استضافة ملفات، وفي أي مسار فرعي.
+البناء يولّد موقعًا ثابتًا في `dist/`: كل صفحة لها رابط حقيقي وملف HTML جاهز بمحتواه، حتى تقرأه محركات البحث بدون JavaScript:
+
+| الصفحة | العربية | English |
+|---|---|---|
+| الرئيسية | `/` | `/en/` |
+| التقويم الهجري | `/hijri/` | `/en/hijri/` |
+| منتقي التاريخ | `/datepicker/` | `/en/datepicker/` |
+| إمساكية رمضان | `/imsakiya/` | `/en/imsakiya/` |
+
+ومعها `sitemap.xml` و`robots.txt` و`404.html`. الروابط القديمة بالشكل `#/hijri` تتحوّل تلقائيًا إلى الجديدة.
 
 ## الاعتماد على الحزم
 
@@ -37,6 +46,12 @@ npm run preview    # معاينة نسخة البناء
 npm install @hijricalendar/core@^1.1.0 @hijricalendar/datepicker@^1.0.0 imsakiya@^1.1.0
 ```
 
+## محركات البحث (Google Search Console)
+
+- أضف الموقع في Search Console كـ Domain property لـ `hijri-imsakiya.ahmadnedal.me` (التحقق بسجل TXT في Cloudflare DNS)، أو كـ URL prefix.
+- أرسل خريطة الموقع: `https://hijri-imsakiya.ahmadnedal.me/sitemap.xml`.
+- إذا تغيّر النطاق، عدّل `SITE_URL` في `src/router.ts` وسطر Sitemap في `public/robots.txt`.
+
 ## النشر على Cloudflare
 
 ملف `wrangler.jsonc` يرفع مجلد `dist/` كموقع ثابت. في إعدادات المشروع على Cloudflare:
@@ -51,7 +66,9 @@ npm install @hijricalendar/core@^1.1.0 @hijricalendar/datepicker@^1.0.0 imsakiya
 src/
   main.tsx, App.tsx      نقطة البدء والتوجيه
   i18n.tsx               كل نصوص الموقع بالعربية والإنجليزية
-  router.ts              التوجيه بالـ hash: ‎#/‎ و‎#/hijri‎ و‎#/datepicker‎ و‎#/imsakiya‎
+  router.ts              روابط الصفحات واللغة، وعنوان الموقع SITE_URL
+  seo.ts                 العنوان والوصف وcanonical وhreflang وOpen Graph وJSON-LD وsitemap لكل صفحة
+  entry-server.tsx       توليد HTML الصفحات أثناء البناء (scripts/prerender.mjs)
   components/            الرأس والتذييل والإسطرلاب وكتل الكود والتبويبات
   hijri/                 المحوّل وعرض الشهر
   datepicker/            نموذج تجريبي واستوديو منتقي التاريخ

@@ -13,8 +13,8 @@ export function Home() {
           <h1 className="display">{t.home.title}</h1>
           <p className="lead">{t.home.lead}</p>
           <div className="actions">
-            <a className="btn btn--brass" href={href("hijri")}>{t.home.exploreHijri}</a>
-            <a className="btn btn--dawn" href={href("imsakiya")}>{t.home.exploreImsakiya}</a>
+            <a className="btn btn--brass" href={href("hijri", lang)}>{t.home.exploreHijri}</a>
+            <a className="btn btn--dawn" href={href("imsakiya", lang)}>{t.home.exploreImsakiya}</a>
           </div>
         </div>
         <div className="hero__art">
@@ -29,7 +29,7 @@ export function Home() {
           <ul className="facts">
             {t.home.hijriFacts.map((f) => <li key={f}>{f}</li>)}
           </ul>
-          <a className="link" href={href("hijri")}>{t.home.exploreHijri}</a>
+          <a className="link" href={href("hijri", lang)}>{t.home.exploreHijri}</a>
         </div>
         <div className="project__demo">
           <h3 className="demo__title">{t.home.tryIt}</h3>
@@ -44,7 +44,7 @@ export function Home() {
           <ul className="facts">
             {t.home.imsakiyaFacts.map((f) => <li key={f}>{f}</li>)}
           </ul>
-          <a className="link" href={href("imsakiya")}>{t.home.exploreImsakiya}</a>
+          <a className="link" href={href("imsakiya", lang)}>{t.home.exploreImsakiya}</a>
         </div>
         <div className="project__demo">
           <p className="demo__note">{t.home.liveBar}</p>

@@ -245,6 +245,8 @@ main {
 }
 
 .nav__lang {
+  color: var(--parchment);
+  text-decoration: none;
   margin-inline-start: 0.6rem;
   padding: 0.4rem 0.95rem;
   background: transparent;

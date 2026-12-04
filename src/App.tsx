@@ -1,20 +1,38 @@
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { LangProvider, type Lang } from "./i18n";
 import { DatepickerPage } from "./pages/DatepickerPage";
 import { HijriPage } from "./pages/HijriPage";
 import { Home } from "./pages/Home";
 import { ImsakiyaPage } from "./pages/ImsakiyaPage";
-import { useRoute } from "./router";
+import { NotFound } from "./pages/NotFound";
+import type { Route } from "./router";
 
-export function App() {
-  const route = useRoute();
+function Page({ route }: { route: Route }) {
+  switch (route) {
+    case "hijri":
+      return <HijriPage />;
+    case "datepicker":
+      return <DatepickerPage />;
+    case "imsakiya":
+      return <ImsakiyaPage />;
+    case "notfound":
+      return <NotFound />;
+    default:
+      return <Home />;
+  }
+}
+
+export function App({ route, lang }: { route: Route; lang: Lang }) {
   return (
-    <div className={`app app--${route}`}>
-      <Header route={route} />
-      <main id="main" tabIndex={-1}>
-        {route === "hijri" ? <HijriPage /> : route === "datepicker" ? <DatepickerPage /> : route === "imsakiya" ? <ImsakiyaPage /> : <Home />}
-      </main>
-      <Footer />
-    </div>
+    <LangProvider lang={lang}>
+      <div className={`app app--${route}`}>
+        <Header route={route} />
+        <main id="main" tabIndex={-1}>
+          <Page route={route} />
+        </main>
+        <Footer />
+      </div>
+    </LangProvider>
   );
 }
