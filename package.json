@@ -1,0 +1,29 @@
+{
+  "name": "projects-for-projects",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Showcase website explaining HijriCalendar and Imsakiya, with live demos.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.0",
+    "@hijricalendar/core": "file:../Hijri/artifacts/npm/hijricalendar-core-1.1.0.tgz",
+    "imsakiya": "file:../imsakiya",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}
