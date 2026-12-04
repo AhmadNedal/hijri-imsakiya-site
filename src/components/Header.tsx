@@ -21,6 +21,7 @@ export function Header({ route }: { route: Route }) {
 
   const links: { route: Route; label: string }[] = [
     { route: "hijri", label: t.nav.hijri },
+    { route: "datepicker", label: t.nav.datepicker },
     { route: "imsakiya", label: t.nav.imsakiya },
   ];
 

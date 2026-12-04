@@ -16,6 +16,7 @@ export function Footer() {
         </div>
         <ul className="footer__links">
           <li><a href={href("hijri")}>{t.nav.hijri}</a></li>
+          <li><a href={href("datepicker")}>{t.nav.datepicker}</a></li>
           <li><a href={href("imsakiya")}>{t.nav.imsakiya}</a></li>
           <li><a href="https://ahmadnedal.me" rel="noopener">ahmadnedal.me</a></li>
         </ul>

@@ -4,6 +4,7 @@ import { Tabs } from "../components/Tabs";
 import { Converter } from "../hijri/Converter";
 import { MonthCalendar } from "../hijri/MonthCalendar";
 import { useI18n } from "../i18n";
+import { href } from "../router";
 
 const CSHARP = `using HijriCalendar;
 
@@ -123,6 +124,14 @@ export function HijriPage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="band band--picker" aria-labelledby="h-picker">
+        <div className="band__head">
+          <h2 id="h-picker" className="section-title">{t.hijri.pickerTitle}</h2>
+          <p className="section-lead">{t.hijri.pickerLead}</p>
+        </div>
+        <a className="btn btn--brass" href={href("datepicker")}>{t.hijri.pickerLink}</a>
       </section>
 
       <section className="band band--packages" aria-labelledby="h-packages">

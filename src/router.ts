@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
-export type Route = "home" | "hijri" | "imsakiya";
+export type Route = "home" | "hijri" | "datepicker" | "imsakiya";
 
 function parse(hash: string): Route {
   const path = hash.replace(/^#\/?/, "").split(/[?#]/)[0];
-  return path === "hijri" || path === "imsakiya" ? path : "home";
+  return path === "hijri" || path === "datepicker" || path === "imsakiya" ? path : "home";
 }
 
 export function href(route: Route): string {
