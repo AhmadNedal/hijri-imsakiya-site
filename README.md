@@ -27,6 +27,7 @@ npm run preview    # معاينة نسخة البناء
 | التقويم الهجري | `/hijri/` | `/en/hijri/` |
 | منتقي التاريخ | `/datepicker/` | `/en/datepicker/` |
 | إمساكية رمضان | `/imsakiya/` | `/en/imsakiya/` |
+| المسبحة العالمية | `/globaldhikr/` | `/en/globaldhikr/` |
 
 ومعها `sitemap.xml` و`robots.txt` و`404.html`. الروابط القديمة بالشكل `#/hijri` تتحوّل تلقائيًا إلى الجديدة.
 
@@ -73,6 +74,7 @@ src/
   hijri/                 المحوّل وعرض الشهر
   datepicker/            نموذج تجريبي واستوديو منتقي التاريخ
   imsakiya/              استوديو الإمساكية وجدول طرق الحساب
+  globaldhikr/           المناسبات القادمة، وتحميل بوصلة القبلة وحاسبة الزكاة من موقع المسبحة العالمية
   pages/                 الصفحات الثلاث
   styles/global.css      نظام التصميم كاملًا
 ```
@@ -83,7 +85,7 @@ src/
 
 # ProjectsForProjects (English)
 
-A React site that explains two open-source libraries: **HijriCalendar** (Hijri/Gregorian conversion for .NET and JavaScript) and **imsakiya** (a Ramadan timetable you add to any website with one line). Arabic and right-to-left by default, with an English version from the language button. Every demo runs the real libraries in the browser.
+A React site that explains two open-source libraries: **HijriCalendar** (Hijri/Gregorian conversion for .NET and JavaScript) and **imsakiya** (a Ramadan timetable you add to any website with one line). Arabic and right-to-left by default, with an English version from the language button. Every demo runs the real libraries in the browser. It also presents **Global Dhikr** at `/globaldhikr/`: its upcoming Islamic occasions are worked out locally with HijriCalendar, and the Qibla and zakat demos load the real widgets from globaldhikr.ahmadnedal.me.
 
 ```bash
 npm install

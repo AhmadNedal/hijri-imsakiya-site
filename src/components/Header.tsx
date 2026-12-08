@@ -24,6 +24,7 @@ export function Header({ route }: { route: Route }) {
     { route: "hijri", label: t.nav.hijri },
     { route: "datepicker", label: t.nav.datepicker },
     { route: "imsakiya", label: t.nav.imsakiya },
+    { route: "globaldhikr", label: t.nav.globaldhikr },
   ];
 
   return (

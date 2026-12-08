@@ -2,6 +2,7 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { LangProvider, type Lang } from "./i18n";
 import { DatepickerPage } from "./pages/DatepickerPage";
+import { GlobalDhikrPage } from "./pages/GlobalDhikrPage";
 import { HijriPage } from "./pages/HijriPage";
 import { Home } from "./pages/Home";
 import { ImsakiyaPage } from "./pages/ImsakiyaPage";
@@ -16,6 +17,8 @@ function Page({ route }: { route: Route }) {
       return <DatepickerPage />;
     case "imsakiya":
       return <ImsakiyaPage />;
+    case "globaldhikr":
+      return <GlobalDhikrPage />;
     case "notfound":
       return <NotFound />;
     default:

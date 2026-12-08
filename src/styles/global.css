@@ -2046,3 +2046,250 @@ kbd {
     grid-template-columns: max-content minmax(0, 1fr);
   }
 }
+
+:root {
+  --sage: #6cc49c;
+  --sage-bright: #a6e3c6;
+}
+
+.app--globaldhikr {
+  --accent: var(--sage);
+  --accent-bright: var(--sage-bright);
+}
+
+.hero--gd .display {
+  color: var(--parchment);
+}
+
+.hero--gd .hero__text {
+  position: relative;
+  padding-inline-start: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+  border-inline-start: 2px solid var(--sage);
+}
+
+.btn--sage {
+  background: var(--sage);
+  color: var(--night);
+}
+
+.btn--sage:hover {
+  background: var(--sage-bright);
+}
+
+.btn--line {
+  border-color: rgba(108, 196, 156, 0.55);
+  color: var(--sage-bright);
+}
+
+.btn--line:hover {
+  background: rgba(108, 196, 156, 0.12);
+  border-color: var(--sage);
+}
+
+.project--gd .project__title {
+  color: var(--sage-bright);
+}
+
+.project--gd .facts li::before,
+.project--gd .facts li::after,
+.groups--gd .group__list li::before {
+  background: var(--sage);
+}
+
+.project--gd .link {
+  color: var(--sage-bright);
+  text-decoration-color: rgba(108, 196, 156, 0.55);
+}
+
+.groups--gd .group__title {
+  color: var(--sage-bright);
+}
+
+.gd-features {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 700px) {
+  .gd-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .gd-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gd-features a {
+  display: block;
+  height: 100%;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.gd-features a:hover {
+  border-color: rgba(108, 196, 156, 0.55);
+  background: var(--surface-strong);
+}
+
+.gd-features h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  color: var(--sage-bright);
+}
+
+.gd-features p {
+  margin-top: 0.4rem;
+  color: #cfcadb;
+  font-size: 0.98rem;
+}
+
+.gd-upcoming {
+  display: grid;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-height: 6rem;
+}
+
+.gd-upcoming li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.gd-upcoming li:last-child {
+  border-bottom: 0;
+}
+
+.gd-upcoming div {
+  display: grid;
+  min-width: 0;
+}
+
+.gd-upcoming b {
+  font-weight: 600;
+}
+
+.gd-upcoming small {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.gd-upcoming span {
+  flex: none;
+  font-size: 0.88rem;
+  color: var(--sage-bright);
+  white-space: nowrap;
+}
+
+.gd-upcoming span.is-now {
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--night);
+  font-weight: 600;
+}
+
+.gd-api {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.gd-endpoints {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.gd-endpoints div {
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.gd-endpoints div:last-child {
+  border-bottom: 0;
+}
+
+.gd-endpoints dt {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.gd-endpoints dt a {
+  color: var(--sage-bright);
+  text-decoration: none;
+}
+
+.gd-endpoints dt a:hover {
+  text-decoration: underline;
+}
+
+.gd-endpoints dd {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.gd-embed-label {
+  margin: 1.6rem 0 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.gd-widget {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  min-height: 12rem;
+}
+
+.gd-widget > * {
+  width: 100%;
+  --qibla-bg: rgba(14, 20, 51, 0.92);
+  --qibla-ink: var(--parchment);
+  --qibla-muted: var(--muted);
+  --qibla-accent: var(--sage);
+  --qibla-ok: var(--sage-bright);
+  --qibla-line: var(--line-soft);
+  --zakat-bg: rgba(14, 20, 51, 0.92);
+  --zakat-ink: var(--parchment);
+  --zakat-muted: var(--muted);
+  --zakat-accent: var(--sage-bright);
+  --zakat-line: var(--line-soft);
+  --zakat-field: var(--night-deep);
+}
+
+.gd-qibla {
+  max-width: 24rem;
+}
+
+.gd-zakat {
+  max-width: 38rem;
+}
+
+.gd-widget__fallback {
+  padding: 1.2rem 1.4rem;
+  border: 1px dashed var(--line-soft);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.band--split > * {
+  min-width: 0;
+}

@@ -1,4 +1,5 @@
 import { Astrolabe } from "../components/Astrolabe";
+import { Upcoming } from "../globaldhikr/Upcoming";
 import { Converter } from "../hijri/Converter";
 import { useI18n } from "../i18n";
 import { ImsakiyaWidget } from "../imsakiya/ImsakiyaWidget";
@@ -49,6 +50,21 @@ export function Home() {
         <div className="project__demo">
           <p className="demo__note">{t.home.liveBar}</p>
           <ImsakiyaWidget options={{ city: "makkah", layout: "bar", design: "royal", theme: "dark", lang }} label={t.home.imsakiyaTitle} />
+        </div>
+      </section>
+
+      <section className="project project--gd" aria-labelledby="p-gd">
+        <div className="project__intro">
+          <h2 id="p-gd" className="project__title">{t.home.gdTitle}</h2>
+          <p className="project__line">{t.home.gdLine}</p>
+          <ul className="facts">
+            {t.home.gdFacts.map((f) => <li key={f}>{f}</li>)}
+          </ul>
+          <a className="link" href={href("globaldhikr", lang)}>{t.home.exploreGd}</a>
+        </div>
+        <div className="project__demo">
+          <p className="demo__note">{t.home.gdNext}</p>
+          <Upcoming limit={4} />
         </div>
       </section>
 

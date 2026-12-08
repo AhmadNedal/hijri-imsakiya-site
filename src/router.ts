@@ -1,8 +1,8 @@
 import type { Lang } from "./i18n";
 
-export type Route = "home" | "hijri" | "datepicker" | "imsakiya" | "notfound";
+export type Route = "home" | "hijri" | "datepicker" | "imsakiya" | "globaldhikr" | "notfound";
 
-export const PAGES: readonly Exclude<Route, "notfound">[] = ["home", "hijri", "datepicker", "imsakiya"];
+export const PAGES: readonly Exclude<Route, "notfound">[] = ["home", "hijri", "datepicker", "imsakiya", "globaldhikr"];
 
 export const SITE_URL = "https://hijri-imsakiya.ahmadnedal.me";
 
@@ -24,12 +24,12 @@ export function parsePath(pathname: string): { route: Route; lang: Lang } {
   }
   if (parts.length === 0) return { route: "home", lang };
   const page = parts[0];
-  if (parts.length === 1 && (page === "hijri" || page === "datepicker" || page === "imsakiya")) return { route: page, lang };
+  if (parts.length === 1 && (page === "hijri" || page === "datepicker" || page === "imsakiya" || page === "globaldhikr")) return { route: page, lang };
   return { route: "notfound", lang };
 }
 
 export function legacyHashPath(hash: string): string | null {
-  const match = /^#\/(hijri|datepicker|imsakiya)?\/?$/.exec(hash);
+  const match = /^#\/(hijri|datepicker|imsakiya|globaldhikr)?\/?$/.exec(hash);
   if (!match) return null;
   return match[1] ? `/${match[1]}/` : "/";
 }

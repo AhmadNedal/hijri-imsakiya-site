@@ -47,6 +47,30 @@ function jsonLd(route: Route, lang: Lang): object[] {
     ];
   }
   if (route === "notfound") return [];
+  if (route === "globaldhikr") {
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: copyFor(lang).nav.globaldhikr,
+        description: t.globaldhikr.description,
+        url: "https://globaldhikr.ahmadnedal.me/",
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        inLanguage: "ar",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.home_crumb, item: absolute("home", lang) },
+          { "@type": "ListItem", position: 2, name: copyFor(lang).nav.globaldhikr, item: url },
+        ],
+      },
+    ];
+  }
   const pkg = PACKAGES[route];
   const page = t[route];
   return [
