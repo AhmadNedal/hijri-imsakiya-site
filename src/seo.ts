@@ -71,31 +71,6 @@ function jsonLd(route: Route, lang: Lang): object[] {
       },
     ];
   }
-  if (route === "sahaba") {
-    return [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        name: copyFor(lang).nav.sahaba,
-        description: t.sahaba.description,
-        url: "https://aws.ahmadnedal.me/",
-        image: `${SITE_URL}/sahaba/builder.webp`,
-        applicationCategory: "EducationalApplication",
-        operatingSystem: "Any",
-        isAccessibleForFree: true,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        inLanguage: "ar",
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: t.home_crumb, item: absolute("home", lang) },
-          { "@type": "ListItem", position: 2, name: copyFor(lang).nav.sahaba, item: url },
-        ],
-      },
-    ];
-  }
   const pkg = PACKAGES[route];
   const page = t[route];
   return [
