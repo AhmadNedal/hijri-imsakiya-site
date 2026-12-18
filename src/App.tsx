@@ -7,6 +7,7 @@ import { HijriPage } from "./pages/HijriPage";
 import { Home } from "./pages/Home";
 import { ImsakiyaPage } from "./pages/ImsakiyaPage";
 import { NotFound } from "./pages/NotFound";
+import { SahabaPage } from "./pages/SahabaPage";
 import type { Route } from "./router";
 
 function Page({ route }: { route: Route }) {
@@ -19,6 +20,8 @@ function Page({ route }: { route: Route }) {
       return <ImsakiyaPage />;
     case "globaldhikr":
       return <GlobalDhikrPage />;
+    case "sahaba":
+      return <SahabaPage />;
     case "notfound":
       return <NotFound />;
     default:

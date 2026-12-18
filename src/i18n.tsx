@@ -12,6 +12,7 @@ const ar = {
     imsakiya: "إمساكية رمضان",
     datepicker: "منتقي التاريخ",
     globaldhikr: "المسبحة العالمية",
+    sahaba: "سحابة",
     switchLang: "English",
     switchLangLabel: "Switch to English",
     menu: "القائمة",
@@ -59,6 +60,16 @@ const ar = {
     ],
     exploreGd: "شرح المسبحة العالمية",
     gdNext: "المناسبات القادمة، محسوبة الآن في صفحتك:",
+    sahabaTitle: "سحابة",
+    sahabaLine: "منصة عربية مجانية لتعلّم خدمات AWS، فيها مصمم بنية سحابية بالسحب والإفلات يحاكي الضغط والأعطال ويقدّر التكلفة.",
+    sahabaFacts: [
+      "شرح عربي مفصّل لـ57 خدمة من خدمات AWS",
+      "مصمم بنية بأيقونات AWS الرسمية، مع تحليل وتقدير للتكلفة",
+      "امتحانات تجريبية لشهادتي Cloud Practitioner و Solutions Architect",
+      "تحديات تصميم وتمارين مقابلات System Design",
+    ],
+    exploreSahaba: "شرح سحابة",
+    sahabaShot: "مصمم البنية في سحابة: تصميم عالي التوافر على منطقتي توافر مع موازن أحمال وقاعدة بيانات Multi-AZ",
     tryIt: "جرّبه الآن",
     imsakiyaTitle: "إمساكية رمضان",
     imsakiyaLine: "سطر واحد في صفحتك يعرض مواقيت الإمساك والإفطار والعدّ التنازلي، بخمسة تصاميم ولـ41 مدينة حول العالم.",
@@ -282,6 +293,34 @@ const ar = {
       { title: "الحسابات", items: ["مكتبة التقويم الهجري لتقويم أم القرى", "مواقيت الصلاة بطريقة كل دولة", "اتجاه القبلة بحساب الدائرة العظمى"] },
     ],
   },
+  sahaba: {
+    title: "سحابة: تعلّم AWS بالعربي",
+    lead: "منصة مجانية تشرح خدمات Amazon Web Services بالعربي، وتعطيك مصممًا تبني فيه بنيتك السحابية بيدك وتختبرها: كم مستخدمًا تتحمل، وماذا يحدث إذا تعطّلت خدمة، وكم ستكلّف شهريًا.",
+    visit: "افتح الموقع",
+    openBuilder: "جرّب المصمم",
+    featuresTitle: "ماذا في المنصة",
+    features: [
+      { key: "services", title: "شرح الخدمات", text: "57 خدمة مشروحة بالعربي: ما هي، ولماذا وُجدت، وكيف تعمل، ومتى تستخدمها ومتى لا، مع التسعير والأمان والأخطاء الشائعة." },
+      { key: "builder", title: "مصمم البنية السحابية", text: "اسحب الخدمات واربطها، فتُكتب العلاقة وشرحها تلقائيًا. الشبكات والمناطق والملاحظات، وتصدير Terraform و CloudFormation." },
+      { key: "simulate", title: "محاكاة وتحليل", text: "محاكاة مسار الطلب والضغط حتى 100 ألف مستخدم والأعطال والكوارث، ومراجعة Well-Architected، وتقدير التكلفة الشهرية." },
+      { key: "exams", title: "امتحانات تجريبية", text: "65 سؤالًا بنفس توزيع المجالات الرسمي لشهادتي Cloud Practitioner و Solutions Architect Associate، مع شرح كل جواب." },
+      { key: "challenges", title: "تحديات عملية", text: "صمّم حلًا لسيناريو حقيقي وخذ تقييمًا، أو اكتشف المشاكل في تصميم جاهز وصلّحها." },
+      { key: "interviews", title: "مقابلات System Design", text: "صمّم أنظمة معروفة خلال وقت محدد، وخذ تقييمًا مفصلًا ورأي مقابِل ذكي." },
+    ],
+    learnTitle: "تعلّم ثم طبّق",
+    learnLead: "كل خدمة لها صفحة شرح وزر «تدرّب عليها» يفتحها في المصمم، وكل امتحان له تدريب سريع ومراجعة للأخطاء. ومعها قاموس فيه 151 مصطلحًا ومسارات تعلّم منظمة.",
+    shots: [
+      { file: "builder", alt: "مصمم البنية في سحابة: تصميم عالي التوافر على منطقتي توافر مع موازن أحمال وقاعدة بيانات Multi-AZ", caption: "تصميم عالي التوافر في المصمم، مع وضع الشرح الذي يكتب وظيفة كل خدمة على المخطط." },
+      { file: "service", alt: "صفحة شرح AWS Lambda في سحابة", caption: "صفحة شرح خدمة، مع فهرس للأقسام وزر للتدرّب عليها في المصمم." },
+      { file: "exam", alt: "صفحة امتحان Solutions Architect Associate التجريبي في سحابة", caption: "امتحان كامل، أو تدريب سريع حسب المجال، أو مراجعة الأخطاء السابقة." },
+    ],
+    stackTitle: "كيف بُني",
+    stack: [
+      { title: "الواجهة", items: ["React و TypeScript و Vite", "React Flow للمخطط و Zustand للحالة", "عربي من اليمين لليسار، وضع فاتح وداكن، ويعمل بدون إنترنت"] },
+      { title: "الخادم", items: ["Cloudflare Workers للموقع والـ API", "المساعد الذكي عبر الخادم فقط، بدون أي مفتاح في المتصفح", "صفحات HTML جاهزة لمحركات البحث"] },
+      { title: "التصميم والحسابات", items: ["أيقونات AWS الرسمية", "محاكاة الضغط والأعطال محسوبة في المتصفح", "تقدير التكلفة من أسعار AWS العامة"] },
+    ],
+  },
   seo: {
     siteName: "التقويم الهجري والإمساكية",
     home: {
@@ -303,6 +342,10 @@ const ar = {
     globaldhikr: {
       title: "المسبحة العالمية: تسبيح لحظي ومواقيت الصلاة والمناسبات والقبلة والزكاة",
       description: "موقع إسلامي مفتوح المصدر: مسبحة عالمية لحظية، ومواقيت الصلاة، وخريطة الأذان، وAPI مجاني للمناسبات الإسلامية مع تقويم للجوال، وبوصلة القبلة وحاسبة الزكاة لأي موقع بسطر واحد.",
+    },
+    sahaba: {
+      title: "سحابة: تعلّم AWS بالعربي وصمّم بنيتك السحابية",
+      description: "منصة عربية مجانية لتعلّم AWS: شرح 57 خدمة، ومصمم بنية سحابية بالسحب والإفلات يحاكي الضغط والأعطال ويقدّر التكلفة، وامتحانات تجريبية ومقابلات System Design.",
     },
     notfound: {
       title: "الصفحة غير موجودة",
@@ -334,6 +377,7 @@ const en: Copy = {
     imsakiya: "Imsakiya",
     datepicker: "Date picker",
     globaldhikr: "Global Dhikr",
+    sahaba: "Sahaba",
     switchLang: "العربية",
     switchLangLabel: "التبديل إلى العربية",
     menu: "Menu",
@@ -381,6 +425,16 @@ const en: Copy = {
     ],
     exploreGd: "About Global Dhikr",
     gdNext: "Upcoming occasions, worked out right now in your browser:",
+    sahabaTitle: "Sahaba",
+    sahabaLine: "A free, Arabic-first platform for learning AWS, with a drag-and-drop architecture designer that simulates load and failures and estimates the cost.",
+    sahabaFacts: [
+      "Detailed Arabic explanations of 57 AWS services",
+      "An architecture designer with the official AWS icons, design review and cost estimates",
+      "Practice exams for Cloud Practitioner and Solutions Architect",
+      "Design challenges and System Design interview practice",
+    ],
+    exploreSahaba: "About Sahaba",
+    sahabaShot: "The Sahaba designer: a high-availability design across two Availability Zones with a load balancer and a Multi-AZ database",
     tryIt: "Try it now",
     imsakiyaTitle: "Ramadan Imsakiya",
     imsakiyaLine: "One line on your page shows Imsak and Iftar times with a live countdown, in five designs and for 41 cities worldwide.",
@@ -604,6 +658,34 @@ const en: Copy = {
       { title: "Calculations", items: ["HijriCalendar for the Umm al-Qura calendar", "Prayer times with each country's method", "Qibla by great-circle bearing"] },
     ],
   },
+  sahaba: {
+    title: "Sahaba: learn AWS in Arabic",
+    lead: "A free platform that explains Amazon Web Services in Arabic and gives you a designer to build your own cloud architecture and test it: how many users it handles, what happens when a service fails, and what it costs each month.",
+    visit: "Open the website",
+    openBuilder: "Try the designer",
+    featuresTitle: "What is inside",
+    features: [
+      { key: "services", title: "Service guides", text: "57 AWS services explained in Arabic: what each one is, why it exists, how it works, when to use it and when not to, with pricing, security and common mistakes." },
+      { key: "builder", title: "Architecture designer", text: "Drag services in and connect them, and the relationship is written and explained for you. Networks, zones and notes, plus Terraform and CloudFormation export." },
+      { key: "simulate", title: "Simulation and review", text: "Simulate the request path, load up to 100,000 users, failures and disasters, with a Well-Architected review and a monthly cost estimate." },
+      { key: "exams", title: "Practice exams", text: "65 questions with the official domain weights for Cloud Practitioner and Solutions Architect Associate, with an explanation for every answer." },
+      { key: "challenges", title: "Hands-on challenges", text: "Design a solution for a real scenario and get it scored, or find and fix the problems in a ready-made design." },
+      { key: "interviews", title: "System Design interviews", text: "Design well-known systems against the clock, then get a detailed score and an AI interviewer's feedback." },
+    ],
+    learnTitle: "Learn, then practise",
+    learnLead: "Every service has a guide and a Practise button that opens it in the designer, and every exam has quick practice and a mistakes review. There is also a glossary of 151 terms and structured learning paths.",
+    shots: [
+      { file: "builder", alt: "The Sahaba designer: a high-availability design across two Availability Zones with a load balancer and a Multi-AZ database", caption: "A high-availability design in the designer, with explain mode writing what each service does on the diagram." },
+      { file: "service", alt: "The AWS Lambda guide on Sahaba", caption: "A service guide, with a section index and a button to practise it in the designer." },
+      { file: "exam", alt: "The Solutions Architect Associate practice exam on Sahaba", caption: "A full exam, quick practice by domain, or a review of past mistakes." },
+    ],
+    stackTitle: "How it is built",
+    stack: [
+      { title: "Front end", items: ["React, TypeScript and Vite", "React Flow for the diagram and Zustand for state", "Arabic right-to-left, light and dark themes, and it works offline"] },
+      { title: "Server", items: ["Cloudflare Workers for the site and the API", "The AI assistant runs on the server only, with no key in the browser", "Pre-rendered HTML pages for search engines"] },
+      { title: "Design and maths", items: ["The official AWS Architecture Icons", "Load and failure simulations worked out in the browser", "Cost estimates from public AWS prices"] },
+    ],
+  },
   seo: {
     siteName: "Hijri Calendar and Imsakiya",
     home: {
@@ -625,6 +707,10 @@ const en: Copy = {
     globaldhikr: {
       title: "Global Dhikr: live tasbeeh, prayer times, Islamic occasions, Qibla and zakat",
       description: "An open-source Islamic website: a live global tasbeeh counter, prayer times, an adhan map, a free API for Islamic occasions with a phone calendar, and a Qibla compass and zakat calculator for any website.",
+    },
+    sahaba: {
+      title: "Sahaba: learn AWS in Arabic and design your cloud architecture",
+      description: "A free Arabic platform for AWS: guides to 57 services, a drag-and-drop architecture designer with load, failure and cost simulation, practice exams and System Design interviews.",
     },
     notfound: {
       title: "Page not found",
