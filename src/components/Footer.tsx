@@ -19,6 +19,7 @@ export function Footer() {
           <li><a href={href("datepicker", lang)}>{t.nav.datepicker}</a></li>
           <li><a href={href("imsakiya", lang)}>{t.nav.imsakiya}</a></li>
           <li><a href={href("globaldhikr", lang)}>{t.nav.globaldhikr}</a></li>
+          <li><a href={href("sahaba", lang)}>{t.nav.sahaba}</a></li>
           <li><a href="https://ahmadnedal.me" rel="noopener">ahmadnedal.me</a></li>
         </ul>
       </div>

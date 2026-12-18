@@ -2293,3 +2293,109 @@ kbd {
 .band--split > * {
   min-width: 0;
 }
+
+/* سحابة */
+
+:root {
+  --aws: #ff9900;
+  --aws-bright: #ffbf5e;
+}
+
+.app--sahaba {
+  --accent: var(--aws);
+  --accent-bright: var(--aws-bright);
+}
+
+.hero--sahaba .display {
+  color: var(--parchment);
+}
+
+.hero--sahaba .hero__text {
+  position: relative;
+  padding-inline-start: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+  border-inline-start: 2px solid var(--aws);
+}
+
+.btn--aws {
+  background: var(--aws);
+  color: var(--night);
+}
+
+.btn--aws:hover {
+  background: var(--aws-bright);
+}
+
+.btn--aws-line {
+  border-color: rgba(255, 153, 0, 0.55);
+  color: var(--aws-bright);
+}
+
+.btn--aws-line:hover {
+  background: rgba(255, 153, 0, 0.12);
+  border-color: var(--aws);
+}
+
+.project--sahaba .project__title {
+  color: var(--aws-bright);
+}
+
+.project--sahaba .facts li::before,
+.project--sahaba .facts li::after,
+.groups--sahaba .group__list li::before {
+  background: var(--aws);
+}
+
+.project--sahaba .link {
+  color: var(--aws-bright);
+  text-decoration-color: rgba(255, 153, 0, 0.55);
+}
+
+.groups--sahaba .group__title,
+.sahaba-features h3 {
+  color: var(--aws-bright);
+}
+
+.sahaba-features a:hover {
+  border-color: rgba(255, 153, 0, 0.55);
+}
+
+.sahaba-shot {
+  display: block;
+  margin: 0;
+}
+
+.sahaba-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: #090b12;
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+.sahaba-shot figcaption {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.sahaba-shot--link img {
+  transition: border-color 0.2s, transform 0.3s var(--ease);
+}
+
+.sahaba-shot--link:hover img {
+  border-color: rgba(255, 153, 0, 0.55);
+  transform: translateY(-2px);
+}
+
+.sahaba-shots {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .sahaba-shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
