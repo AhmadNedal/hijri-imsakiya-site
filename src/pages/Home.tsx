@@ -68,22 +68,6 @@ export function Home() {
         </div>
       </section>
 
-      <section className="project project--sahaba" aria-labelledby="p-sahaba">
-        <div className="project__intro">
-          <h2 id="p-sahaba" className="project__title">{t.home.sahabaTitle}</h2>
-          <p className="project__line">{t.home.sahabaLine}</p>
-          <ul className="facts">
-            {t.home.sahabaFacts.map((f) => <li key={f}>{f}</li>)}
-          </ul>
-          <a className="link" href={href("sahaba", lang)}>{t.home.exploreSahaba}</a>
-        </div>
-        <div className="project__demo">
-          <a className="sahaba-shot sahaba-shot--link" href={href("sahaba", lang)}>
-            <img src="/sahaba/builder.webp" width={1280} height={772} alt={t.home.sahabaShot} loading="lazy" decoding="async" />
-          </a>
-        </div>
-      </section>
-
       <section className="author" aria-labelledby="contact">
         <h2 id="contact" className="author__name">{t.home.contact}</h2>
         <p className="author__links">
